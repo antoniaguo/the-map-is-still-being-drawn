@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Map Is Still Being Drawn — Antonia Guo</title>
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.9.0/mapbox-gl.js"></script>
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.9.0/mapbox-gl.css" rel="stylesheet">
+<style>
+  :root{--ink:#22302a; --accent:#2e6f5e; --accent2:#c96f3b; --muted:#6b7a72;}
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; color:var(--ink);}
+  #map{position:fixed; inset:0; z-index:0;}
+  #progress{position:fixed; top:0; left:0; height:3px; background:var(--accent2); z-index:50; width:0;}
+  main{position:relative; z-index:10; pointer-events:none;}
+  section{min-height:100vh; display:flex; align-items:center; padding:8vh 6vw;}
+  .card{pointer-events:auto; background:rgba(255,253,248,.94); backdrop-filter:blur(4px);
+    max-width:520px; padding:2.2rem 2.4rem; border-radius:14px;
+    box-shadow:0 12px 40px rgba(34,48,42,.20); border:1px solid rgba(46,111,94,.15);}
+  .card.right{margin-left:auto;}
+  .kicker{font-family:Helvetica,Arial,sans-serif; font-size:.72rem; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:.7rem;}
+  h1{font-size:2.9rem; line-height:1.12; font-weight:normal; margin-bottom:1rem;}
+  h2{font-size:1.65rem; line-height:1.25; font-weight:normal; margin-bottom:.9rem;}
+  p{font-size:1.05rem; line-height:1.65; margin-bottom:.8rem;}
+  p:last-child{margin-bottom:0;}
+  .framing{font-style:italic; color:var(--muted); font-size:1.12rem;}
+  .photo{margin-top:1.2rem; border:1.5px dashed rgba(46,111,94,.4); border-radius:10px;
+    padding:1.8rem 1rem; text-align:center; color:var(--muted);
+    font-family:Helvetica,Arial,sans-serif; font-size:.78rem; letter-spacing:.12em;
+    background:rgba(46,111,94,.05);}
+  .scroll-hint{font-family:Helvetica,Arial,sans-serif; font-size:.8rem; letter-spacing:.15em;
+    text-transform:uppercase; color:var(--accent2); margin-top:1.4rem;}
+  .projects li{font-size:1.02rem; line-height:1.6; margin:0 0 .55rem 1.1rem;}
+  .closing{text-align:center; margin:0 auto;}
+  .closing .big{font-size:2rem; font-style:italic; line-height:1.3;}
+  footer{position:relative; z-index:10; text-align:center; padding:2rem;
+    font-family:Helvetica,Arial,sans-serif; font-size:.78rem; color:#fff;
+    text-shadow:0 1px 6px rgba(0,0,0,.5);}
+  @media(max-width:640px){section{padding:6vh 4vw; align-items:flex-end;}
+    .card{max-width:100%; padding:1.6rem;} h1{font-size:2.1rem;}}
+  .projects a{color:var(--accent); text-decoration-color:var(--accent2);}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="map"></div>
+<main>
+
+  <section data-center="-40,35" data-zoom="1.6" data-pitch="0">
+    <div class="card">
+      <div class="kicker">Antonia Guo</div>
+      <h1>The Map Is Still Being Drawn</h1>
+      <p class="framing">“We travel, initially, to lose ourselves; and we travel, next, to find ourselves.” — Pico Iyer</p>
+      <p>These are the places that built me.</p>
+      <div class="scroll-hint">Scroll to travel ↓</div>
+    </div>
+  </section>
+
+  <section data-center="-79.38,43.65" data-zoom="10" data-pitch="35">
+    <div class="card">
+      <div class="kicker">Toronto · 2013</div>
+      <h2>Learning a language from zero</h2>
+      <p>In grade six, in 2013, I started learning English for the first time. Before that, I did not know any English at all.</p>
+      <p>Learning a completely new language, in a completely new place, is still one of the hardest and best things I have done. Everything after started there.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-79.6877,43.4675" data-zoom="11" data-pitch="35">
+    <div class="card right">
+      <div class="kicker">Oakville · High school</div>
+      <h2>The plastic bottle ban</h2>
+      <p>In high school I joined the Environmental Council and got involved with Ontario Nature. I learned that a lot of things need someone to speak up for them.</p>
+      <p>Our cafeteria had a vending machine selling plastic water bottles. I pushed my school to ban them — and then it expanded to the whole region. That was my first proof that a small change, in one place, can travel.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-73.5772,45.5048" data-zoom="12" data-pitch="50">
+    <div class="card">
+      <div class="kicker">Montréal · McGill</div>
+      <h2>Changing my mind</h2>
+      <p>I started university during COVID, in joint honours finance and economics with a minor in computer science. Honestly, I did not know what I wanted. Studying it showed me it was not for me, so I switched to geography.</p>
+      <p>The pandemic years also taught me how to be with myself — I learned to cook, to bake, to slow down. Changing direction was not falling behind. It was finding the direction.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-73.5765,45.5035" data-zoom="13" data-pitch="50">
+    <div class="card right">
+      <div class="kicker">Montréal · McGill</div>
+      <h2>Finding a vehicle for change</h2>
+      <p>At McGill I joined the Montreal Propel Impact Fund, a student-led impact investing fund. I was the only girl in my cohort, and one of the few non-finance students.</p>
+      <p>It changed how I think about money: directed to the right places, capital can amplify impact. I had found a vehicle for change.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-73.5745,45.5055" data-zoom="13" data-pitch="50">
+    <div class="card">
+      <div class="kicker">Montréal · McGill</div>
+      <h2>Many ways to run a society</h2>
+      <p>My research on South Africa's township economies taught me that there is no single way to organize a society.</p>
+      <p>Informal economies run on trust, networks, and ingenuity — systems as real as any formal market.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-115.5,35.1" data-zoom="9" data-pitch="55">
+    <div class="card right">
+      <div class="kicker">Mojave Desert · Summer 2024</div>
+      <h2>No water, no electricity, no signal</h2>
+      <p>In the summer of 2024 I did my first field school: two weeks in the Mojave Desert. There was no water, no electricity, no signal. I learned how to live with a group of people in that environment, with very limited resources. Even the water we cooked with, we learned to reuse.</p>
+      <p>We built our own tents and fires, and everything was weather dependent — if the wind blew too strong, the fire would go out and sand would get into everything. I really learned how to embrace nature instead of fighting it.</p>
+      <p>It also made me realize how convenient our daily life is, and how wasteful our normal use is. A thing can be reused many times — water, for example. Normally we use it once and throw it away. In the desert I understood how to live without all of it, back to the most basic state. I think my circular economy values started there.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-119.8276,34.4358" data-zoom="12" data-pitch="45">
+    <div class="card">
+      <div class="kicker">Goleta · California</div>
+      <h2>First in-person internship</h2>
+      <p>In my final year I went to UC Santa Barbara, and I am very grateful for that year. My first in-person internship was at the City of Goleta, where I built the city's first ArcGIS Online performance dashboard.</p>
+      <p>It was the first time my GIS training from school turned into something a real city used. Working inside a city, meeting people face to face, I saw how much sits behind every decision — the data, the meetings, the trade-offs nobody sees from outside.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-119.8806,34.4158" data-zoom="13" data-pitch="45">
+    <div class="card right">
+      <div class="kicker">Santa Barbara · Coal Oil Point</div>
+      <h2>The analysis was mine to direct</h2>
+      <p>I also interned for a full year at Coal Oil Point Reserve, analyzing ecological data across the whole slough, including the threatened snowy plover.</p>
+      <p>It was the first time the analysis was mine to direct — deciding what questions to ask of the data, and how it could be applied.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-119.848,34.414" data-zoom="12" data-pitch="45">
+    <div class="card right">
+      <div class="kicker">Santa Barbara · UC Santa Barbara</div>
+      <h2>What my ACL taught me</h2>
+      <p>Right after I arrived at UCSB, in a brand new place, I tore my ACL. It was one of the hardest moments of my life so far. It taught me to cherish what I have.</p>
+      <p>Not everyone is lucky enough to always have a healthy body. I am grateful that I recovered, and that I could return to sport. I do not take movement for granted anymore.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-119.855,34.412" data-zoom="13" data-pitch="45">
+    <div class="card">
+      <div class="kicker">Santa Barbara · UC Santa Barbara</div>
+      <h2>An identity to strive for</h2>
+      <p>Recovery is also why I went back to swimming, and why I tried ROTC. I wanted to give myself an identity to strive for.</p>
+      <p>When things got hard, I could tell myself: I am an athlete. I am a soldier. People like that can do hard things — so I can too. Giving myself an identity gave me a reason to keep moving forward.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-112,39" data-zoom="5" data-pitch="30">
+    <div class="card">
+      <div class="kicker">National parks</div>
+      <h2>What nature can do</h2>
+      <p>After California, I road-tripped across the country and back, through national parks including Yellowstone and the Grand Canyon. Standing in those places, you feel that nature can do things we simply cannot.</p>
+      <p>It is very important to be connected to nature, and to treasure that connection. I think this is where my values come from — impact investing, protecting nature, circular economy. I have seen its magnificent power, and I want to protect it.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="112,28" data-zoom="3.4" data-pitch="20">
+    <div class="card right">
+      <div class="kicker">Gap year · Asia</div>
+      <h2>Offline</h2>
+      <p>Then I took a gap year in Asia, in China and Southeast Asia. AI evolved a lot during that time, but I was not online, not on computers. I spent time in real life, with my family.</p>
+      <p>I learned that when you disconnect, you discover you are not actually that busy. Everyone needs the possibility of leaving the network for a while.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-79.38,43.65" data-zoom="10.5" data-pitch="45">
+    <div class="card">
+      <div class="kicker">Toronto · Boann Social Impact</div>
+      <h2>The view from the top</h2>
+      <p>Back in Canada, I joined Boann Social Impact, one of the wholesalers behind Canada's Social Finance Fund — the first repayable fund of its kind in Canada. Boann does not do the frontline work itself. It sits at the top, directing capital to funds, who invest in the organizations doing the real work on the ground.</p>
+      <p>From that seat, you do not see one project. You see the whole system. My job was to map where the impact lands — and I learned that cleaning data is the analysis. Every grouping choice changes the story the numbers tell.</p>
+      <p>I also saw what the system collects, and what it misses. The paperwork captures some things well and leaves others out entirely. Knowing what is not being collected is its own kind of knowledge.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-73.57,45.5" data-zoom="10.5" data-pitch="45">
+    <div class="card">
+      <div class="kicker">Montréal · Now</div>
+      <h2>Upgrading</h2>
+      <p>Now I am back in Canada, looking for work. It has not been smooth, and that is okay. I just need to upgrade my abilities to what is needed now.</p>
+      <div class="photo">PHOTO TO COME</div>
+    </div>
+  </section>
+
+  <section data-center="-95,47" data-zoom="3.6" data-pitch="0">
+    <div class="card projects">
+      <div class="kicker">Projects</div>
+      <h2>Things I have built along the way</h2>
+      <ul>
+        <li><a href="https://antoniaguo.github.io/foodfirst-guidebook/" target="_blank" rel="noopener"><strong>FoodFirst</strong></a> — guidebook &amp; map connecting McGill students to affordable food</li>
+        <li><strong>City of Goleta</strong> — the city's first ArcGIS Online performance dashboard</li>
+        <li><strong>Kaleidoscope Social Impact</strong> — first spatial map of their affordable housing work</li>
+        <li><strong>Boann Social Impact</strong> — portfolio and impact mapping for Canada's Social Finance Fund</li>
+        <li><strong>Coal Oil Point Reserve</strong> — a year of ecological data analysis across the Devereux Slough</li>
+        <li><strong>This website</strong> — a story map, still being drawn</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-center="-95,47" data-zoom="3.6" data-pitch="0">
+    <div class="card closing">
+      <p class="big">I am still young, and every day's experience draws something new on the map inside me.</p>
+      <p style="margin-top:1rem;">The map is still being drawn.</p>
+      <p style="margin-top:1.4rem;"><a href="https://www.linkedin.com/in/antoniaguo" target="_blank" rel="noopener" style="color:var(--accent); text-decoration-color:var(--accent2); font-family:Helvetica,Arial,sans-serif; font-size:.9rem; letter-spacing:.06em;">CONNECT WITH ME ON LINKEDIN →</a></p>
+    </div>
+  </section>
+
+</main>
+<footer>Antonia Guo · The map is still being drawn</footer>
+
+<script>
+  mapboxgl.accessToken = 'pk.eyJ1IjoiYW50b25pYS11Y3NiIiwiYSI6ImNteGUzd2ZmMDBiazcyeXE2NDIydHlsa3AifQ.JZ8Q8mVwjB64_W32oOf8HA';
+  const map = new mapboxgl.Map({
+    container:'map',
+    style:'mapbox://styles/mapbox/light-v11',
+    center:[-40,35], zoom:1.6, pitch:0,
+    projection:'globe',
+    interactive:false, attributionControl:true
+  });
+  map.on('style.load', () => {
+    map.setFog({color:'rgb(250,246,239)','high-color':'rgb(200,220,210)',
+                 'horizon-blend':0.08,'space-color':'rgb(34,48,42)','star-intensity':0.35});
+  });
+
+  // Slow globe spin while on the opening screen
+  let spinning = true, spinLng = -40;
+  function spin() {
+    if (spinning) {
+      spinLng -= 0.06;
+      map.setCenter([spinLng, 35]);
+    }
+    requestAnimationFrame(spin);
+  }
+  spin();
+
+  const sections = document.querySelectorAll('section');
+  let current = -1;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const i = [...sections].indexOf(e.target);
+        if (i !== current) {
+          current = i;
+          const s = e.target;
+          spinning = (i === 0);
+          if (i === 0) { spinLng = map.getCenter().lng; }
+          const [lng,lat] = s.dataset.center.split(',').map(Number);
+          map.flyTo({center:[lng,lat], zoom:parseFloat(s.dataset.zoom),
+                     pitch:parseFloat(s.dataset.pitch), duration:2800, essential:true});
+        }
+      }
+    });
+  }, {threshold:0.55});
+  sections.forEach(s => io.observe(s));
+
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progress').style.width =
+      (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  });
+</script>
+</body>
+</html>
